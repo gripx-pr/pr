@@ -1,0 +1,70 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int n, m, i, j, k;
+    int alloc[10][10], max[10][10], need[10][10];
+    int avail[10], finish[10] = {0}, work[10];
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    printf("Enter number of resources: ");
+    scanf("%d", &m);
+
+    printf("Enter Allocation matrix:\n");
+    for(i = 0; i < n; i++)
+        for(j = 0; j < m; j++)
+            scanf("%d", &alloc[i][j]);
+
+    printf("Enter Maximum matrix:\n");
+    for(i = 0; i < n; i++)
+        for(j = 0; j < m; j++)
+            scanf("%d", &max[i][j]);
+
+    printf("Enter Available vector:\n");
+    for(j = 0; j < m; j++)
+        scanf("%d", &avail[j]);
+
+    // Calculate Need matrix
+    for(i = 0; i < n; i++)
+        for(j = 0; j < m; j++)
+            need[i][j] = max[i][j] - alloc[i][j];
+
+    for(j = 0; j < m; j++)
+        work[j] = avail[j];
+
+    // Safety algorithm
+    for(k = 0; k < n; k++)
+    {
+        for(i = 0; i < n; i++)
+        {
+            if(finish[i] == 0)
+            {
+                for(j = 0; j < m; j++)
+                    if(need[i][j] > work[j])
+                        break;
+
+                if(j == m)
+                {
+                    for(j = 0; j < m; j++)
+                        work[j] += alloc[i][j];
+
+                    finish[i] = 1;
+                }
+            }
+        }
+    }
+
+    for(i = 0; i < n; i++)
+        if(finish[i] == 0)
+            break;
+
+    if(i == n)
+        printf("SAFE\n");
+    else
+        printf("NOT SAFE\n");
+
+    return 0;
+}

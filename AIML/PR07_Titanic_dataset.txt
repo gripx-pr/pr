@@ -1,0 +1,55 @@
+import pandas as pd
+import numpy as np
+
+
+df = pd.read_csv(r"C:\Users\tanma\Downloads\Titanic-Dataset.csv")
+df.head()
+
+
+df.shape
+
+
+df.info()
+
+
+df.isnull().sum()
+
+
+df.duplicated().sum()
+
+
+df.dtypes
+
+
+df = df.drop(columns = ['PassengerId', 'Name', 'Ticket', 'Cabin'])
+
+
+df.head()
+
+
+df['Age'] = df['Age'].fillna(df['Age'].median())
+
+
+df.isna().sum()
+
+
+x = df.drop(columns=['Survived'])
+y = df['Survived']
+
+
+x
+
+
+y
+
+
+from sklearn.model_selection import train_test_split
+
+
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size = 0.2, random_state = 42)
+
+
+
+
+
+

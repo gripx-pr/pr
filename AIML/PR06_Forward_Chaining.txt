@@ -1,0 +1,33 @@
+RULES = [
+    (["fever", "cough"], "respiratory_infection"),
+    (["fever", "body_ache"], "possible_viral_illness"),
+    (["respiratory_infection", "shortness_of_breath"], "seek_urgent_medical_care"),
+    (["possible_viral_illness", "fatigue"], "recommend_rest_and_hydration"),
+    (["sore_throat", "fever"], "possible_throat_infection"),
+    (["possible_throat_infection", "difficulty_swallowing"], "recommend_throat_evaluation"),
+]
+
+
+def forward_chain(facts, rules):
+    known = set(facts)
+    conclusions = []
+
+    while True:
+        added = False
+        for conds, result in rules:
+            if all(c in known for c in conds) and result not in known:
+                known.add(result)
+                conclusions.append(result)
+                added = True
+        if not added:
+            break
+
+    return conclusions, known
+
+
+raw = input("Enter facts (comma-separated): ").lower().split(",")
+initial = {f.strip().replace(" ", "_") for f in raw if f.strip()}
+conclusions, all_facts = forward_chain(initial, RULES)
+
+print("Conclusions:", conclusions if conclusions else "None")
+print("All Facts:", sorted(all_facts))

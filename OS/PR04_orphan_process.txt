@@ -1,0 +1,53 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, a[20], i, j, temp;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter integers: ");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    int pid = fork();
+
+    if(pid == 0)
+    {
+        printf("\nChild PID: %d\n", getpid());
+        printf("Parent PID before termination: %d\n", getppid());
+
+        sleep(10);
+
+        printf("Parent PID after termination: %d\n", getppid());
+
+        // Sort the numbers
+        for(i = 0; i < n-1; i++)
+            for(j = 0; j < n-i-1; j++)
+                if(a[j] > a[j+1])
+                {
+                    temp = a[j];
+                    a[j] = a[j+1];
+                    a[j+1] = temp;
+                }
+
+        printf("Sorted numbers: ");
+        for(i = 0; i < n; i++)
+            printf("%d ", a[i]);
+
+        printf("\n");
+    }
+    else if(pid > 0)
+    {
+        printf("\nParent PID: %d\n", getpid());
+        printf("Parent process terminating...\n");
+        exit(0);
+    }
+    else
+        printf("Fork failed!\n");
+
+    return 0;
+}

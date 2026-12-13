@@ -1,0 +1,57 @@
+#!/bin/bash
+
+while true
+do
+    echo "------ ADDRESS BOOK ------"
+    echo "a. Create Address Book"
+    echo "b. View Address Book"
+    echo "e. Modify a Record"
+    echo "f. Exit"
+
+    read -p "Enter your choice: " ch
+
+    case $ch in
+
+    a)
+        read -p "Enter ID: " id
+        read -p "Enter Name: " name
+        read -p "Enter Phone: " phone
+        echo "$id | $name | $phone" >> address.txt
+        echo "Record added successfully!"
+        ;;
+
+    b)
+        if [ -f "$file" ]; then
+                echo "ID|Name|Phone"
+                echo "-------------"
+                cat "$file"
+        else
+        	echo "Address book is empty!"
+        fi
+        ;;
+
+    e)
+        read -p "Enter ID to modify: " search_id
+
+        if grep -q "^$search_id |" address.txt; then
+            read -p "Enter new Name: " new_name
+            read -p "Enter new Phone: " new_phone
+
+            sed -i "/^$search_id |/c\\$search_id | $new_name | $new_phone" address.txt
+
+            echo "Record modified successfully!"
+        else
+            echo "ID not found!"
+        fi
+        ;;
+
+    f)
+        echo "Exiting Address Book..."
+        exit
+        ;;
+
+    *)
+        echo "Invalid choice!"
+        ;;
+    esac
+done

@@ -1,0 +1,47 @@
+#!/bin/bash
+
+file="contacts.txt"
+
+while true; do
+    echo ""
+    echo "a) Create address book"
+    echo "b) Insert a record"
+    echo "c) Delete a record"
+    echo "d) Exit"
+    read -p "Choice: " ch
+
+    case "$ch" in
+        a)
+            > "$file"
+            echo "Created $file"
+            ;;
+        b)
+            [ ! -f "$file" ] && echo "Create address book first." && continue
+            read -p "ID: " id
+            if grep -q "^$id|" "$file"; then
+                echo "ID already exists!"
+            else
+                read -p "Name: " name
+                read -p "Phone: " phone
+                echo "$id|$name|$phone" >> "$file"
+                echo "Added."
+            fi
+            ;;
+        c)
+            [ ! -f "$file" ] && echo "Create address book first." && continue
+            read -p "ID to delete: " id
+            if grep -q "^$id|" "$file"; then
+                grep -v "^$id|" "$file" > temp.txt && mv temp.txt "$file"
+                echo "Deleted."
+            else
+                echo "ID not found."
+            fi
+            ;;
+        d)
+            break
+            ;;
+        *)
+            echo "Invalid choice"
+            ;;
+    esac
+done

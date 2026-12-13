@@ -1,0 +1,67 @@
+import pandas as pd
+import numpy as np
+
+
+df = pd.read_csv(r"C:\Users\tanma\Downloads\housing.csv")
+df.head()
+
+
+df.info()
+
+
+df.shape
+
+
+df.isna().sum()
+
+
+df.duplicated().sum()
+
+
+df = df.dropna()
+
+
+df.isna().sum()
+
+
+x = df.drop(columns = ['ocean_proximity', 'median_house_value'])
+y = df['median_house_value']
+
+
+x
+
+
+y
+
+
+from sklearn.model_selection import train_test_split
+
+
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size = 0.2, random_state = 42)
+
+
+x_train.shape, y_train.shape
+
+
+from sklearn.linear_model import LinearRegression
+
+
+model = LinearRegression()
+
+
+model.fit(x_train, y_train)
+
+
+y_pred = model.predict(x_test)
+
+
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+
+
+print("R2 score: ", r2_score(y_test, y_pred)*100)
+print("MAE: ", mean_absolute_error(y_test, y_pred))
+print("MSE: ", mean_squared_error(y_test, y_pred))
+
+
+
+

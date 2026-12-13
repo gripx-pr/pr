@@ -1,0 +1,20 @@
+class RoomManagementAgent:
+    def decide(self, occupied: bool, temp: float, brightness: float) -> tuple[str, str]:
+        if not occupied:
+            return "OFF", "OFF"
+        light = "ON" if brightness < 35 else "OFF"
+        ac = "COOL" if temp > 28 else "HEAT" if temp < 20 else "OFF"
+        return light, ac
+
+
+agent = RoomManagementAgent()
+cases = [
+    (False, 32.0, 10.0),  # Vacant -> OFF, OFF
+    (True, 30.5, 22.0),   # Occupied, >28C, <35 -> ON, COOL
+    (True, 18.0, 50.0),   # Occupied, <20C, >=35 -> OFF, HEAT
+    (True, 24.5, 35.0),   # Occupied, 20-28C, 35 -> OFF, OFF
+]
+
+for i, (occ, temp, br) in enumerate(cases, 1):
+    light, ac = agent.decide(occ, temp, br)
+    print(f"Case {i}: occ={occ}, temp={temp}C, bright={br} -> Light={light}, AC={ac}")

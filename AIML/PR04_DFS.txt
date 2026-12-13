@@ -1,0 +1,40 @@
+def dfs_path(graph: dict[str, list[str]], start: str, goal: str) -> tuple[list[str] | None, int, int]:
+    stack = [[start]]
+    visited = set()
+    nodes_explored = 0
+
+    while stack:
+        path = stack.pop()
+        current = path[-1]
+
+        if current in visited:
+            continue
+
+        visited.add(current)
+        nodes_explored += 1
+
+        if current == goal:
+            return path, len(path) - 1, nodes_explored
+
+        # Reverse neighbors before pushing so earlier neighbors are explored first (LIFO)
+        for neighbor in reversed(graph.get(current, [])):
+            if neighbor not in visited:
+                stack.append(path + [neighbor])
+
+    return None, 0, nodes_explored
+
+
+graph = {
+    "A": ["B", "C"],
+    "B": ["D", "E"],
+    "C": ["F"],
+    "D": ["G"],
+    "E": ["G"],
+    "F": ["G"],
+    "G": [],
+}
+
+path, length, explored = dfs_path(graph, "A", "G")
+print("Path:", " -> ".join(path) if path else "No path found")
+print("Path length (edges):", length)
+print("Nodes explored:", explored)

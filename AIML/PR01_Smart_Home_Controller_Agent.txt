@@ -1,0 +1,18 @@
+def smart_home_agent(occupied: bool, temp: float, light: float) -> tuple[str, str]:
+    if not occupied:
+        return "OFF", "OFF"
+    light_act = "ON" if light < 40 else "OFF"
+    hvac_act = "COOL" if temp > 26 else "HEAT" if temp < 22 else "OFF"
+    return light_act, hvac_act
+
+
+inputs = [
+    (False, 31.0, 15.0),  # Unoccupied: both OFF
+    (True, 28.5, 25.0),   # Occupied, warm, dim: light ON, COOL
+    (True, 19.0, 65.0),   # Occupied, cool, bright: light OFF, HEAT
+    (True, 24.0, 40.0),   # Occupied, comfortable, boundary light: light OFF, OFF
+]
+
+for i, (occ, temp, light) in enumerate(inputs, 1):
+    light_act, hvac_act = smart_home_agent(occ, temp, light)
+    print(f"Case {i}: occ={occ}, temp={temp}C, light={light} -> Light={light_act}, HVAC={hvac_act}")
